@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1">
+	<title>CollabSphere Dashboard</title>
+	<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+	<div class="container">
+		<div class="header">
+			<div class="brand">CollabSphere</div>
+			<div>
+				<button class="btn" onclick="createProject()">Create Project</button>
+				<button class="btn secondary" onclick="logout()">Logout</button>
+			</div>
+		</div>
+
+		<div class="layout">
+			<aside class="sidebar">
+				<h3>Your Projects</h3>
+				<ul id="projectList" class="project-list"></ul>
+			</aside>
+
+			<main class="main">
+				<h3>Task Board</h3>
+				<div class="form-row">
+					<input type="text" id="taskInput" placeholder="Enter Task">
+					<select id="assigneeSelect" style="min-width:160px"></select>
+					<input type="date" id="dueDate" style="width:160px">
+					<button class="btn" onclick="addTask()">Add Task</button>
+				</div>
+
+				<div class="task-board">
+					<div class="column">
+						<h4>Pending</h4>
+						<div id="pendingTasks"></div>
+					</div>
+					<div class="column">
+						<h4>Completed</h4>
+						<div id="completedTasks"></div>
+					</div>
+				</div>
+
+				<div class="progress-wrap">
+					<h4>Project Progress</h4>
+					<progress id="progressBar" value="0" max="100"></progress>
+					<p id="progressText">0% completed</p>
+				</div>
+			</main>
+		</div>
+	</div>
+
+	<script src="/js/auth.js"></script>
+	<script src="/js/project_api.js"></script>
+</body>
+</html>
